@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181B" />
+      <stop offset="100%" stop-color="#09090B" />
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#991B1B" />
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" />
+  <rect width="504" height="504" x="4" y="4" rx="124" fill="none" stroke="#EF4444" stroke-opacity="0.3" stroke-width="8" />
+  
+  <!-- Shield Icon -->
+  <path d="M256 96 L384 144 V240 C384 326.4 329.6 403.2 256 432 C182.4 403.2 128 326.4 128 240 V144 L256 96 Z" fill="url(#shieldGrad)" />
+  <path d="M256 120 L360 160 V240 C360 312 316 376 256 400 V120 Z" fill="#DC2626" opacity="0.5" />
+  
+  <!-- Code Brackets & Slash -->
+  <path d="M210 210 L170 256 L210 302" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M302 210 L342 256 L302 302" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <line x1="270" y1="220" x2="240" y2="292" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" />
+</svg>
