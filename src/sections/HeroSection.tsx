@@ -14,16 +14,16 @@ export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex flex-col overflow-x-clip bg-[#0C0C0C]">
       {/* Main Content */}
-      <div className="flex-1 flex flex-col justify-center items-center relative px-6 md:px-10 pt-24 sm:pt-32 pb-10 sm:pb-0">
+      <div className="flex-1 flex flex-col justify-center items-center relative px-2 sm:px-6 md:px-10 pt-20 sm:pt-32 pb-10 sm:pb-0">
         {/* Layered Text and Portrait Container */}
         <div className="relative w-full flex justify-center items-center h-full sm:h-auto">
           
           {/* Background Name (Behind Image) */}
-          <div className="w-full overflow-hidden relative z-0 flex justify-center">
-            <FadeIn delay={0.15} y={40} className="w-full">
-              <div className="flex flex-row items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full px-2">
-                <h2 className="hero-heading font-black uppercase tracking-tighter text-[clamp(1.4rem,8.3vw,210px)] leading-none whitespace-nowrap">HI, I'M</h2>
-                <h1 className="hero-heading font-black uppercase tracking-tighter leading-none whitespace-nowrap text-[clamp(1.4rem,8.3vw,210px)] text-center">
+          <div className="w-full relative z-0 flex justify-center">
+            <FadeIn delay={0.15} y={20} className="w-full">
+              <div className="flex flex-row items-center justify-center gap-1.5 sm:gap-4 md:gap-6 w-full px-1 sm:px-2">
+                <h2 className="hero-heading font-black uppercase tracking-tighter text-[clamp(0.9rem,6.6vw,210px)] leading-none whitespace-nowrap">HI, I'M</h2>
+                <h1 className="hero-heading font-black uppercase tracking-tighter leading-none whitespace-nowrap text-[clamp(0.9rem,6.6vw,210px)] text-center">
                   AYUSH PARATE
                 </h1>
               </div>
@@ -31,7 +31,7 @@ export default function HeroSection() {
           </div>
 
           {/* Hero Portrait */}
-          <div className="absolute left-1/2 -translate-x-1/2 z-10 pointer-events-none mt-6 sm:mt-0">
+          <div className="absolute left-1/2 -translate-x-1/2 z-10 pointer-events-none mt-4 sm:mt-0">
             <FadeIn delay={0.6} y={30}>
               <Magnet padding={150} strength={3}>
                 <img
@@ -48,11 +48,11 @@ export default function HeroSection() {
           </div>
 
           {/* Foreground Name (In front of Image - Outline Only) */}
-          <div className="absolute w-full overflow-hidden z-20 pointer-events-none select-none flex justify-center">
-            <FadeIn delay={0.15} y={40} className="w-full">
-              <div className="flex flex-row items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full px-2">
-                <h2 className="hero-heading-outline font-black uppercase tracking-tighter text-[clamp(1.4rem,8.3vw,210px)] leading-none whitespace-nowrap">HI, I'M</h2>
-                <h1 className="hero-heading-outline font-black uppercase tracking-tighter leading-none whitespace-nowrap text-[clamp(1.4rem,8.3vw,210px)] text-center">
+          <div className="absolute w-full z-20 pointer-events-none select-none flex justify-center">
+            <FadeIn delay={0.15} y={20} className="w-full">
+              <div className="flex flex-row items-center justify-center gap-1.5 sm:gap-4 md:gap-6 w-full px-1 sm:px-2">
+                <h2 className="hero-heading-outline font-black uppercase tracking-tighter text-[clamp(0.9rem,6.6vw,210px)] leading-none whitespace-nowrap">HI, I'M</h2>
+                <h1 className="hero-heading-outline font-black uppercase tracking-tighter leading-none whitespace-nowrap text-[clamp(0.9rem,6.6vw,210px)] text-center">
                   AYUSH PARATE
                 </h1>
               </div>
