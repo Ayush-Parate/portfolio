@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { motion } from "motion/react";
-import { Mail, Github, Linkedin, MapPin, Send, Phone, Youtube, Instagram } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { Mail, Github, Linkedin, MapPin, Send, Phone, Youtube, Instagram, CheckCircle2, Loader2 } from "lucide-react";
 import FadeIn from "../components/FadeIn";
 
 export default function ContactSection() {
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -13,9 +14,9 @@ export default function ContactSection() {
     // Simulate API call
     setTimeout(() => {
       setIsSubmitting(false);
-      alert("Thank you! Your message has been sent.");
+      setIsSubmitted(true);
       setFormState({ name: "", email: "", message: "" });
-    }, 1500);
+    }, 1200);
   };
 
   return (
@@ -84,58 +85,98 @@ export default function ContactSection() {
 
           {/* Right Column: Form */}
           <FadeIn delay={0.2} x={20}>
-            <div className="bg-[#151515] p-8 sm:p-12 rounded-[32px] border border-[#D7E2EA]/5">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
-                  <label className="text-[#D7E2EA]/40 text-xs uppercase font-bold tracking-widest ml-1">Name</label>
-                  <input 
-                    type="text" 
-                    required
-                    value={formState.name}
-                    onChange={(e) => setFormState({...formState, name: e.target.value})}
-                    placeholder="Enter your name"
-                    className="w-full bg-transparent border border-[#D7E2EA]/10 rounded-2xl px-6 py-4 text-[#D7E2EA] placeholder:text-[#D7E2EA]/20 focus:outline-none focus:border-[#D7E2EA] transition-colors"
-                  />
-                </div>
-                
-                <div className="space-y-2">
-                  <label className="text-[#D7E2EA]/40 text-xs uppercase font-bold tracking-widest ml-1">Email</label>
-                  <input 
-                    type="email" 
-                    required
-                    value={formState.email}
-                    onChange={(e) => setFormState({...formState, email: e.target.value})}
-                    placeholder="Enter your email"
-                    className="w-full bg-transparent border border-[#D7E2EA]/10 rounded-2xl px-6 py-4 text-[#D7E2EA] placeholder:text-[#D7E2EA]/20 focus:outline-none focus:border-[#D7E2EA] transition-colors"
-                  />
-                </div>
+            <div className="bg-[#151515] p-8 sm:p-12 rounded-[32px] border border-[#D7E2EA]/5 relative overflow-hidden">
+              <AnimatePresence mode="wait">
+                {isSubmitted ? (
+                  <motion.div
+                    key="success"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    className="py-10 text-center flex flex-col items-center justify-center space-y-6"
+                  >
+                    <div className="w-20 h-20 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg shadow-emerald-500/10">
+                      <CheckCircle2 size={44} />
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="text-[#D7E2EA] font-bold text-2xl uppercase tracking-wider">
+                        Message Sent!
+                      </h3>
+                      <p className="text-[#D7E2EA]/70 text-sm max-w-sm leading-relaxed mx-auto">
+                        Thank you for reaching out! Your message has been sent successfully. I'll get back to you as soon as possible.
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setIsSubmitted(false)}
+                      className="mt-4 px-6 py-3 bg-[#D7E2EA]/10 hover:bg-[#D7E2EA]/20 text-[#D7E2EA] font-semibold text-xs uppercase tracking-widest rounded-xl transition-colors border border-[#D7E2EA]/15 cursor-pointer"
+                    >
+                      Send Another Message
+                    </button>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="form"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    onSubmit={handleSubmit}
+                    className="space-y-6"
+                  >
+                    <div className="space-y-2">
+                      <label className="text-[#D7E2EA]/40 text-xs uppercase font-bold tracking-widest ml-1">Name</label>
+                      <input 
+                        type="text" 
+                        required
+                        value={formState.name}
+                        onChange={(e) => setFormState({...formState, name: e.target.value})}
+                        placeholder="Enter your name"
+                        className="w-full bg-transparent border border-[#D7E2EA]/10 rounded-2xl px-6 py-4 text-[#D7E2EA] placeholder:text-[#D7E2EA]/20 focus:outline-none focus:border-[#D7E2EA] transition-colors"
+                      />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <label className="text-[#D7E2EA]/40 text-xs uppercase font-bold tracking-widest ml-1">Email</label>
+                      <input 
+                        type="email" 
+                        required
+                        value={formState.email}
+                        onChange={(e) => setFormState({...formState, email: e.target.value})}
+                        placeholder="Enter your email"
+                        className="w-full bg-transparent border border-[#D7E2EA]/10 rounded-2xl px-6 py-4 text-[#D7E2EA] placeholder:text-[#D7E2EA]/20 focus:outline-none focus:border-[#D7E2EA] transition-colors"
+                      />
+                    </div>
 
-                <div className="space-y-2">
-                  <label className="text-[#D7E2EA]/40 text-xs uppercase font-bold tracking-widest ml-1">Message</label>
-                  <textarea 
-                    rows={4}
-                    required
-                    value={formState.message}
-                    onChange={(e) => setFormState({...formState, message: e.target.value})}
-                    placeholder="What's on your mind?"
-                    className="w-full bg-transparent border border-[#D7E2EA]/10 rounded-2xl px-6 py-4 text-[#D7E2EA] placeholder:text-[#D7E2EA]/20 focus:outline-none focus:border-[#D7E2EA] transition-colors resize-none"
-                  />
-                </div>
+                    <div className="space-y-2">
+                      <label className="text-[#D7E2EA]/40 text-xs uppercase font-bold tracking-widest ml-1">Message</label>
+                      <textarea 
+                        rows={4}
+                        required
+                        value={formState.message}
+                        onChange={(e) => setFormState({...formState, message: e.target.value})}
+                        placeholder="What's on your mind?"
+                        className="w-full bg-transparent border border-[#D7E2EA]/10 rounded-2xl px-6 py-4 text-[#D7E2EA] placeholder:text-[#D7E2EA]/20 focus:outline-none focus:border-[#D7E2EA] transition-colors resize-none"
+                      />
+                    </div>
 
-                <button 
-                  disabled={isSubmitting}
-                  className="w-full bg-[#D7E2EA] text-[#0C0C0C] font-bold uppercase tracking-widest py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed group"
-                >
-                  {isSubmitting ? (
-                    "Sending..."
-                  ) : (
-                    <>
-                      Send Message
-                      <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                    </>
-                  )}
-                </button>
-              </form>
+                    <button 
+                      disabled={isSubmitting}
+                      className="w-full bg-[#D7E2EA] text-[#0C0C0C] font-bold uppercase tracking-widest py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed group cursor-pointer"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-5 h-5 animate-spin text-[#0C0C0C]" />
+                          Sending...
+                        </>
+                      ) : (
+                        <>
+                          Send Message
+                          <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                        </>
+                      )}
+                    </button>
+                  </motion.form>
+                )}
+              </AnimatePresence>
             </div>
           </FadeIn>
 
@@ -144,3 +185,4 @@ export default function ContactSection() {
     </section>
   );
 }
+

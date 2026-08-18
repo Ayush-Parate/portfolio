@@ -14,11 +14,27 @@ import health3 from "../assets/Health3.png";
 import health4 from "../assets/Health4.png";
 import health5 from "../assets/Health5.png";
 
+import nex1 from "../assets/Nex1.png";
+import nex2 from "../assets/Nex2.png";
+import nex3 from "../assets/Nex3.png";
+import nex4 from "../assets/Nex4.png";
+import nex5 from "../assets/Nex5.png";
+import nex6 from "../assets/Nex6.png";
+
+import seva1 from "../assets/Seva1.png";
+import seva2 from "../assets/Seva2.png";
+import seva3 from "../assets/Seva3.png";
+import seva4 from "../assets/Seva4.png";
+import seva5 from "../assets/Seva5.png";
+import seva6 from "../assets/Seva6.png";
+import seva7 from "../assets/Seva7.png";
+
 interface Project {
   number: string;
   name: string;
   category: string;
   description: string;
+  liveUrl?: string;
   images: {
     col1_1: string;
     col1_2: string;
@@ -34,6 +50,7 @@ const PROJECTS: Project[] = [
     category: "Full-Stack • AI • Cybersecurity",
     description:
       "A multi-role healthcare platform using React, Node.js, and MongoDB. Implemented Zero-Knowledge Proofs (ZKP) for private record sharing and an AI-powered disease prediction engine using Python and Machine Learning.",
+    liveUrl: "https://healthsecure-frontend.netlify.app/",
     images: {
       col1_1: health1,
       col1_2: health2,
@@ -47,13 +64,13 @@ const PROJECTS: Project[] = [
     category: "Communications • Security",
     description:
       "A secure, encrypted email client focused on privacy and seamless user experience. Developed with high-performance backend protocols and a modern React interface.",
+    liveUrl: "https://temp-mail-henna-psi.vercel.app/",
     images: {
-      col1_1:
-        "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85",
-      col1_2:
-        "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85",
-      col2: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85",
+      col1_1: nex1,
+      col1_2: nex2,
+      col2: nex3,
     },
+    gallery: [nex1, nex2, nex3, nex4, nex5, nex6],
   },
   {
     number: "03",
@@ -61,13 +78,13 @@ const PROJECTS: Project[] = [
     category: "Community • Social Impact",
     description:
       "An interactive platform bridging the gap between volunteers and community service organizations. Features real-time coordination and resource management tools.",
+    liveUrl: "https://sevasetu-phi.vercel.app/",
     images: {
-      col1_1:
-        "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85",
-      col1_2:
-        "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85",
-      col2: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85",
+      col1_1: seva1,
+      col1_2: seva2,
+      col2: seva3,
     },
+    gallery: [seva1, seva2, seva3, seva4, seva5, seva6, seva7],
   },
   {
     number: "04",
@@ -137,6 +154,7 @@ function Card({
   category,
   images,
   gallery,
+  liveUrl,
   progress,
   range,
   targetScale,
@@ -222,7 +240,7 @@ function Card({
               </div>
             </div>
             <div className="w-full sm:w-auto">
-              <LiveProjectButton />
+              <LiveProjectButton href={liveUrl} />
             </div>
           </div>
 
@@ -271,12 +289,12 @@ function Card({
             <div className="md:col-span-4 flex flex-row md:flex-col gap-4 sm:gap-6 h-[120px] sm:h-[200px] md:h-full">
               <div
                 onClick={() => openLightbox(0)}
-                className="relative group w-1/2 md:w-full h-full md:h-[clamp(130px,16vw,230px)] rounded-[20px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden cursor-pointer border border-[#D7E2EA]/10"
+                className="relative group w-1/2 md:w-full h-full md:h-[clamp(130px,16vw,230px)] rounded-[20px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden cursor-pointer border border-[#D7E2EA]/10 bg-[#141414] flex items-center justify-center p-1.5"
               >
                 <img
                   src={gallery ? gallery[0] : images.col1_1}
                   alt={`${name} preview 1`}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-contain rounded-[14px] sm:rounded-[40px] transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <span className="bg-black/70 text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-white/20">
@@ -287,12 +305,12 @@ function Card({
 
               <div
                 onClick={() => openLightbox(1 % (gallery?.length || 3))}
-                className="relative group w-1/2 md:w-full h-full md:flex-1 md:h-[clamp(160px,22vw,340px)] rounded-[20px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden cursor-pointer border border-[#D7E2EA]/10"
+                className="relative group w-1/2 md:w-full h-full md:flex-1 md:h-[clamp(160px,22vw,340px)] rounded-[20px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden cursor-pointer border border-[#D7E2EA]/10 bg-[#141414] flex items-center justify-center p-1.5"
               >
                 <img
                   src={gallery ? gallery[1] : images.col1_2}
                   alt={`${name} preview 2`}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-contain rounded-[14px] sm:rounded-[40px] transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <span className="bg-black/70 text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-white/20">
@@ -304,12 +322,12 @@ function Card({
 
             <div
               onClick={() => openLightbox(2 % (gallery?.length || 3))}
-              className="relative group md:col-span-6 h-[200px] sm:h-[300px] md:h-full rounded-[20px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden cursor-pointer border border-[#D7E2EA]/10"
+              className="relative group md:col-span-6 h-[200px] sm:h-[300px] md:h-full rounded-[20px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden cursor-pointer border border-[#D7E2EA]/10 bg-[#141414] flex items-center justify-center p-1.5"
             >
               <img
                 src={gallery ? gallery[2] : images.col2}
                 alt={`${name} preview 3`}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-full object-contain rounded-[14px] sm:rounded-[40px] transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <span className="bg-black/70 text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-white/20">

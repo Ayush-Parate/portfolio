@@ -5,32 +5,50 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const IMAGES = [
-  "https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif",
-  "https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif",
-  "https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif",
-  "https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif",
-  "https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif",
-  "https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif",
-  "https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif",
-  "https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif",
-  "https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif",
-  "https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif",
-  "https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif",
-  "https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif",
-  "https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif",
-  "https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif",
-  "https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif",
-  "https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif",
-  "https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif",
-  "https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif",
-  "https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif",
-  "https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif",
-  "https://motionsites.ai/assets/hero-celestia-preview-0yO3jXO8.gif",
+import health1 from "../assets/Health1.png";
+import health2 from "../assets/Health2.png";
+import health3 from "../assets/Health3.png";
+import health4 from "../assets/Health4.png";
+import health5 from "../assets/Health5.png";
+
+import nex1 from "../assets/Nex1.png";
+import nex2 from "../assets/Nex2.png";
+import nex3 from "../assets/Nex3.png";
+import nex4 from "../assets/Nex4.png";
+import nex5 from "../assets/Nex5.png";
+import nex6 from "../assets/Nex6.png";
+
+import seva1 from "../assets/Seva1.png";
+import seva2 from "../assets/Seva2.png";
+import seva3 from "../assets/Seva3.png";
+import seva4 from "../assets/Seva4.png";
+import seva5 from "../assets/Seva5.png";
+import seva6 from "../assets/Seva6.png";
+import seva7 from "../assets/Seva7.png";
+
+const ROW1 = [
+  seva1,
+  nex4,
+  health3,
+  seva6,
+  nex1,
+  health5,
+  seva3,
+  nex5,
+  health2,
 ];
 
-const ROW1 = IMAGES.slice(0, 11);
-const ROW2 = IMAGES.slice(11);
+const ROW2 = [
+  health1,
+  seva5,
+  nex2,
+  health4,
+  seva2,
+  nex6,
+  seva7,
+  nex3,
+  seva4,
+];
 
 export default function MarqueeSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -57,28 +75,31 @@ export default function MarqueeSection() {
       {/* Row 1 - Moves Right */}
       <div className="flex gap-3 mb-3" style={{ transform: `translateX(${offset - 200}px)`, willChange: "transform" }}>
         {[...ROW1, ...ROW1, ...ROW1].map((src, i) => (
-          <img
-            key={i}
-            src={src}
-            alt=""
-            loading="lazy"
-            className="w-[420px] h-[270px] rounded-2xl object-cover shrink-0"
-          />
+          <div key={i} className="w-[420px] h-[270px] rounded-2xl overflow-hidden shrink-0 border border-white/10 bg-[#141414] p-2 flex items-center justify-center shadow-lg">
+            <img
+              src={src}
+              alt="Project Preview"
+              loading="lazy"
+              className="w-full h-full object-contain rounded-xl"
+            />
+          </div>
         ))}
       </div>
 
       {/* Row 2 - Moves Left */}
       <div className="flex gap-3" style={{ transform: `translateX(${-(offset - 200)}px)`, willChange: "transform" }}>
         {[...ROW2, ...ROW2, ...ROW2].map((src, i) => (
-          <img
-            key={i}
-            src={src}
-            alt=""
-            loading="lazy"
-            className="w-[420px] h-[270px] rounded-2xl object-cover shrink-0"
-          />
+          <div key={i} className="w-[420px] h-[270px] rounded-2xl overflow-hidden shrink-0 border border-white/10 bg-[#141414] p-2 flex items-center justify-center shadow-lg">
+            <img
+              src={src}
+              alt="Project Preview"
+              loading="lazy"
+              className="w-full h-full object-contain rounded-xl"
+            />
+          </div>
         ))}
       </div>
     </section>
   );
 }
+

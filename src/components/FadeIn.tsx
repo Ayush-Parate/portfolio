@@ -4,7 +4,7 @@
  */
 
 import { motion, useInView, Variant } from "motion/react";
-import React, { useRef, ReactNode, ElementType } from "react";
+import React, { useRef, ReactNode, ElementType, useMemo } from "react";
 
 interface FadeInProps {
   children: ReactNode;
@@ -15,6 +15,15 @@ interface FadeInProps {
   className?: string;
   as?: ElementType;
   key?: React.Key;
+}
+
+const componentCache = new Map<ElementType, any>();
+
+function getMotionComponent(as: ElementType) {
+  if (!componentCache.has(as)) {
+    componentCache.set(as, motion.create(as));
+  }
+  return componentCache.get(as);
 }
 
 export default function FadeIn({
@@ -29,7 +38,7 @@ export default function FadeIn({
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "50px" });
 
-  const Component = motion.create(as);
+  const Component = useMemo(() => getMotionComponent(as), [as]);
 
   const variants: Record<string, Variant> = {
     hidden: { opacity: 0, x, y },
